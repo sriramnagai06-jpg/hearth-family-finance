@@ -681,7 +681,7 @@
       case "export-journal": exportCsv("journal"); break;
       case "print": window.print(); break;
       case "reject-upload": closeModal(); toast("Upload rejected. No entry was saved."); break;
-      case "backdrop-close": if (target.classList.contains("modal-backdrop")) closeModal(); break;
+      case "backdrop-close": if (event.target === target) closeModal(); break;
     }
   }
   document.addEventListener("click", action);
