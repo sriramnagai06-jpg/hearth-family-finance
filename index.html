@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#245c46" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Hearth" />
+    <title>Hearth Family Finance</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="pwa.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page="dashboard">
+          <span class="brand-mark">h</span>
+          <span class="brand-copy"><strong>hearth</strong><small>FAMILY FINANCE</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="dashboard"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-page="transactions"><span class="nav-icon">↕</span>Income &amp; expenses</button>
+          <button class="nav-item" data-page="purchases"><span class="nav-icon">▤</span>Purchases &amp; stock</button>
+          <button class="nav-item" data-page="accounting"><span class="nav-icon">▦</span>Accounting</button>
+          <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-icon">◈</span><div><strong>Your data stays yours</strong><small>Stored securely in this browser</small></div></div>
+          <button class="nav-item settings-nav" data-action="settings"><span class="nav-icon">⚙</span>Budget &amp; settings</button>
+          <div class="profile"><span class="avatar">F</span><div><strong>Family account</strong><small>Personal workspace</small></div><span class="more">···</span></div>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+          <div class="breadcrumb"><span>Home</span><b>/</b><strong id="current-page">Overview</strong></div>
+          <div class="top-actions">
+            <span id="network-status" class="network-status is-online" aria-live="polite">Online</span>
+            <button id="install-app-btn" class="button button-small install-app-btn" type="button" hidden>Install App</button>
+            <button class="icon-button" data-action="backup" aria-label="Backup data" title="Backup data">⇩</button>
+            <button class="button button-primary button-small" data-action="add-expense"><span>＋</span> Add expense</button>
+          </div>
+        </header>
+        <div class="page-content" id="page-content"></div>
+        <footer class="app-footer">Made for the little things that add up. <span>₹ INR · India</span></footer>
+      </main>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </body>
+</html>
