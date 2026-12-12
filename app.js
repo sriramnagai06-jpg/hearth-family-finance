@@ -373,7 +373,8 @@
       ${field("Description", "description", data.description || "", "textarea")}
       ${data.receiptData ? `<div class="field full"><label>Attached receipt</label><a class="receipt-link" href="${data.receiptData}" target="_blank" rel="noopener">${esc(data.receiptName || "View receipt")}</a></div>` : ""}
     </div></form>`;
-    showModal(`${id ? "Edit" : "Add"} ${isIncome ? "income" : "expense"}`, "Saved entries update your journal, ledger and reports.", form, formButtons(id ? "Save changes" : "Save entry"));
+    const buttons = (id ? `<button type="button" class="button button-secondary" style="color:var(--red);border-color:rgba(198,90,81,0.35);margin-right:auto;" data-action="delete-transaction" data-id="${esc(id)}">Delete</button>` : "") + formButtons(id ? "Save changes" : "Save entry");
+    showModal(`${id ? "Edit" : "Add"} ${isIncome ? "income" : "expense"}`, "Saved entries update your journal, ledger and reports.", form, buttons);
   }
   function openPurchaseForm(id = null) {
     const item = id ? state.purchases.find(p => p.id === id) : null;
@@ -669,7 +670,7 @@
       case "add-purchase": openPurchaseForm(); break;
       case "add-product": openProductForm(); break;
       case "edit-transaction": { const item = state.transactions.find(x => x.id === id); if (item) openTransactionForm(item.type, id); break; }
-      case "delete-transaction": deleteRecord("transactions", id, "transaction"); break;
+      case "delete-transaction": closeModal(); deleteRecord("transactions", id, "transaction"); break;
       case "edit-purchase": openPurchaseForm(id); break;
       case "delete-purchase": deleteRecord("purchases", id, "purchase"); break;
       case "edit-product": openProductForm(id); break;
