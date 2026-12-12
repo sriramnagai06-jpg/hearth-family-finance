@@ -358,7 +358,7 @@
     document.querySelector(".modal-backdrop").addEventListener("click", event => { if (event.target.classList.contains("modal-backdrop")) closeModal(); });
   }
   function closeModal() { document.getElementById("modal-root").innerHTML = ""; }
-  function formButtons(label = "Save entry") { return `<button type="button" class="button button-secondary" data-action="close-modal">Cancel</button><button type="submit" class="button button-primary">${label}</button>`; }
+  function formButtons(label = "Save entry") { return `<button type="button" class="button button-secondary" data-action="close-modal">Cancel</button><button type="button" class="button button-primary" data-action="submit-modal-form">${label}</button>`; }
   function openTransactionForm(type, id = null, draft = null) {
     const existing = id ? state.transactions.find(item => item.id === id) : null;
     const data = { ...(existing || {}), ...(draft || {}) };
@@ -660,6 +660,7 @@
     const { action: act, id } = target.dataset;
     switch (act) {
       case "close-modal": closeModal(); break;
+      case "submit-modal-form": { const form = document.querySelector("#modal-root form"); if (form) form.requestSubmit(); break; }
       case "add-income": openTransactionForm("income"); break;
       case "add-expense": openTransactionForm("expense"); break;
       case "upload-income": uploadModal("income"); break;
